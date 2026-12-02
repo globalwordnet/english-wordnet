@@ -25,7 +25,15 @@ The names of the lexicographer files and their corresponding file numbers are li
 
 00 	adj.all 	all adjective clusters
 01 	adj.pert 	relational adjectives (pertainyms)
-02 	adv.all 	all adverbs (_legacy_; see the adverb files below, which all use this number)
+02 	adv.manner 	manner adverbs
+02 	adv.speaker_oriented 	speaker-oriented adverbs
+02 	adv.frequency 	frequency adverbs
+02 	adv.temporal 	time and duration adverbs
+02 	adv.spatial 	spatial and location adverbs
+02 	adv.degree 	degree and intensity adverbs
+02 	adv.domain 	domain, scope and context adverbs
+02 	adv.focus 	focus adverbs
+02 	adv.contrast 	contrastive adverbs
 03 	noun.Tops 	unique beginner for nouns
 04 	noun.act 	nouns denoting acts or actions
 05 	noun.animal 	nouns denoting animals
@@ -71,22 +79,7 @@ The names of the lexicographer files and their corresponding file numbers are li
 50 	contrib.colloq 	contributed colloquialisms
 51 	contrib.plwn 	contributed synsets from plWordNet
 
-## Adverb Lexicographer Files
-
-OEWN splits the legacy `adv.all` file into a set of more descriptive adverb
-categories, described in [ADVERBS.md](ADVERBS.md):
-
-adv.manner 	manner adverbs
-adv.speaker_oriented 	speaker oriented adverbs
-adv.frequency 	frequency adverbs
-adv.temporal 	time, date adverbs
-adv.spatial 	spatial, location adverbs
-adv.degree 	degree, intensity adverbs
-adv.domain 	domain, scope, context adverbs
-adv.focus 	focus adverbs
-adv.contrast 	contrastive adverbs
-
-These files are not assigned new file numbers. Sense keys are a legacy feature
-inherited from Princeton WordNet, so every one of these files keeps `02`, the
-file number of the legacy `adv.all`, and no sense keys change when a synset
-moves between adverb categories.
+Note: this differs from Princeton WordNet, which has a single adverb file,
+`adv.all` (number `02`). OEWN splits it into the categories described in
+[ADVERBS.md](ADVERBS.md). They all keep number `02`, so the file number in a
+sense key (`lemma%4:02:...`) is the same whichever adverb file a synset is in.
