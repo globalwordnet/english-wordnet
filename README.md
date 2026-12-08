@@ -23,11 +23,12 @@ which contains a very large number of entries derived from [Wikidata](https://wi
 
 Open English Wordnet is released through the [Open English Wordnet website](https://en-word.net/). The versions released are
 
-* **2026 Edition** (Released XXth December 2026). [(LMF)](https://en-word.net/static/english-wordnet-2026.xml.gz)
+* **2026 Edition** (Released 11th December 2026). [(LMF)](https://en-word.net/static/english-wordnet-2026.xml.gz)
 [(JSON)](https://en-word.net/static/english-wordnet-2026-json.zip)
 [(RDF)](https://en-word.net/static/english-wordnet-2026.ttl.gz)
 [(WNDB)](https://en-word.net/static/english-wordnet-2026.zip)
-* **2026 Plus** (Released XXth December 2026). [(LMF)](https://en-word.net/static/english-wordnet-2026-plus.xml.gz)
+* **2026 Plus** (Released 11th December 2026). [(LMF)](https://en-word.net/static/english-wordnet-2026-plus.xml.gz)
+[(JSON)](https://en-word.net/static/english-wordnet-2026-plus-json.zip)
 [(RDF)](https://en-word.net/static/english-wordnet-2026-plus.ttl.gz)
 [(WNDB)](https://en-word.net/static/english-wordnet-2026-plus.zip)
 * **2025 Edition** (Released 31st December 2025). [(LMF)](https://en-word.net/static/english-wordnet-2025.xml.gz)
