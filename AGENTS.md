@@ -75,7 +75,8 @@ If requested to add a new synset the following procedure should be followed
 2. Consider any relevant links, especially hypernyms and use the `ewe word` 
    tool to find the synset identifier
 3. Identify the lexfile that this fits best in. See below for a list of lexfile
-   names.
+   names, and [docs/LEXNAMES.md](docs/LEXNAMES.md) for their descriptions. For
+   adverbs, use the tests in [docs/ADVERBS.md](docs/ADVERBS.md).
 4. Run the automaton tool to make the change
 
 ```
@@ -267,7 +268,15 @@ verb.weather
 adj.all
 adj.pert
 adj.ppl
-adv.all
+adv.manner
+adv.speaker_oriented
+adv.frequency
+adv.temporal
+adv.spatial
+adv.degree
+adv.domain
+adv.focus
+adv.contrast
 name.act
 name.animal
 name.artifact
