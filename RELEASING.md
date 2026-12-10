@@ -73,11 +73,14 @@ selected explicitly with `--lmf-version 1.5` (the `$LMF` variable above); the
 `DOCTYPE` then names `WN-LMF-1.5.dtd`. (Neither edition contains part of speech
 `e`, so both would also be valid against `WN-LMF-1.4.dtd`.)
 
-Check that each file is valid against the WN-LMF DTD named in its `DOCTYPE`:
+Check that each file is valid against the WN-LMF DTD named in its `DOCTYPE`.
+The DTD is downloaded first, as recent versions of `xmllint` cannot load it over
+HTTP (they print a warning about this, which can be ignored):
 
 ```
-xmllint --noout --valid release/english-wordnet-$YEAR.xml
-xmllint --noout --valid release/english-wordnet-$YEAR-plus.xml
+curl -fsSL -o release/WN-LMF-1.5.dtd https://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd
+xmllint --noout --dtdvalid release/WN-LMF-1.5.dtd release/english-wordnet-$YEAR.xml
+xmllint --noout --dtdvalid release/WN-LMF-1.5.dtd release/english-wordnet-$YEAR-plus.xml
 ```
 
 Then compress them:

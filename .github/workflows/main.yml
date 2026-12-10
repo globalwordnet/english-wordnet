@@ -28,11 +28,8 @@ jobs:
       run: sudo apt-get update && sudo apt-get install libxml2-utils
       
     - name: Verify XML
-      # TODO: Once WN-LMF-1.5.dtd (globalwordnet/schemas#106) is published,
-      # replace this with `xmllint --noout --valid wn.xml`; the DOCTYPE in
-      # wn.xml will then resolve to it directly.
       run: |
-        curl -fsSL -o WN-LMF-1.5.dtd https://raw.githubusercontent.com/globalwordnet/schemas/issue-106/WN-LMF-1.5.dtd
+        curl -fsSL -o WN-LMF-1.5.dtd https://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd
         xmllint --noout --dtdvalid WN-LMF-1.5.dtd wn.xml
 
     - name: Verify Structure

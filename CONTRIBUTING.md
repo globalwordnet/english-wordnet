@@ -41,7 +41,8 @@ Please compile all your changes into a single `wn.xml` file
 
 Please ensure that your contributions are valid XML
 
-    xmllint --noout --valid wn.xml
+    curl -fsSL -o WN-LMF-1.5.dtd https://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd
+    xmllint --noout --dtdvalid WN-LMF-1.5.dtd wn.xml
 
 Please make sure that the structure is valid
 
