@@ -23,6 +23,14 @@ which contains a very large number of entries derived from [Wikidata](https://wi
 
 Open English Wordnet is released through the [Open English Wordnet website](https://en-word.net/). The versions released are
 
+* **2026 Edition** (Released 11th December 2026). [(LMF)](https://en-word.net/static/english-wordnet-2026.xml.gz)
+[(JSON)](https://en-word.net/static/english-wordnet-2026-json.zip)
+[(RDF)](https://en-word.net/static/english-wordnet-2026.ttl.gz)
+[(WNDB)](https://en-word.net/static/english-wordnet-2026.zip)
+* **2026 Plus** (Released 11th December 2026). [(LMF)](https://en-word.net/static/english-wordnet-2026-plus.xml.gz)
+[(JSON)](https://en-word.net/static/english-wordnet-2026-plus-json.zip)
+[(RDF)](https://en-word.net/static/english-wordnet-2026-plus.ttl.gz)
+[(WNDB)](https://en-word.net/static/english-wordnet-2026-plus.zip)
 * **2025 Edition** (Released 31st December 2025). [(LMF)](https://en-word.net/static/english-wordnet-2025.xml.gz)
 [(JSON)](https://en-word.net/static/english-wordnet-2025-json.zip)
 [(RDF)](https://en-word.net/static/english-wordnet-2025.ttl.gz)
@@ -54,6 +62,7 @@ The size of each resource is as follows
 
 | Edition | Words   | Synsets | Relations |
 |---------|---------|---------|-----------|
+| 2026+   | 161,925 | 120,579 | 412,661   |
 | 2025+   | 161,875 | 120,564 | 419,226   |
 | 2024    | 161,705 | 120,630 | 419,168   |
 | 2023    | 161,338 | 120,135 | 415,905   |
@@ -67,6 +76,7 @@ The size of the core resources are as follows
 
 | Edition | Words   | Synsets | Relations |
 |---------|---------|---------|-----------|
+| 2026    | 136,018 | 107,535 | 348,517   |
 | 2025    | 135,969 | 107,519 | 355,064   |
 
 ## Usage

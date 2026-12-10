@@ -52,6 +52,8 @@ leaves them out.
    CORE="--names exclude"
    PLUS="--names merged"
    LMF="--lmf-version 1.5"
+   CITATION="John P. McCrae, Alexandre Rademaker, Francis Bond, Ewa Rudnicka and Christiane Fellbaum (2019). English WordNet 2019 – An Open-Source WordNet for English. In Proceedings of the 10th Global WordNet Conference (GWC 2019), Wrocław. https://aclanthology.org/2019.gwc-1.31/"
+   DESCRIPTION="Open English Wordnet is a free, open-source lexical database of English, derived from Princeton WordNet and developed by the Open English Wordnet community."
    ```
 
 `ewe` builds `wordnet.db` from `src/yaml` automatically if it is missing or
@@ -61,10 +63,16 @@ older than the sources, so no separate build step is needed.
 
 ```
 ./ewe export xml release/english-wordnet-$YEAR.xml $META $CORE $LMF \
-    --url https://github.com/globalwordnet/english-wordnet
+    --url https://github.com/globalwordnet/english-wordnet \
+    --citation "$CITATION" --description "$DESCRIPTION"
 ./ewe export xml release/english-wordnet-$YEAR-plus.xml $META $PLUS $LMF \
-    --url https://github.com/globalwordnet/english-wordnet
+    --url https://github.com/globalwordnet/english-wordnet \
+    --citation "$CITATION" \
+    --description "$DESCRIPTION This Plus edition also includes proper names."
 ```
+
+The `--citation` and `--description` options need a version of EWE that
+includes jmccrae/ewe#119.
 
 OEWN 2026 is released in WN-LMF 1.5. OEWN always tries to release in the
 latest version of WN-LMF, as changes to the schema are mostly driven by the
@@ -154,22 +162,16 @@ zipped up for release.
 ## 6. YAML and JSON sources
 
 The YAML source release is exactly the contents of this repository, zipped.
-The JSON release is the same tree with each YAML file converted to JSON:
+The JSON release is the content of `src/yaml` converted to JSON, once for each
+edition (see "Editions" above):
 
 ```
 git archive --format=zip --prefix=english-wordnet-$YEAR-yaml/ \
     -o release/english-wordnet-$YEAR-yaml.zip HEAD
-python - <<END
-import glob, json, os, yaml
-os.makedirs("release/json/src/yaml", exist_ok=True)
-for f in glob.glob("src/yaml/*.yaml"):
-    with open(f) as inp:
-        data = yaml.load(inp, Loader=yaml.CSafeLoader)
-    out = "release/json/" + f[:-len(".yaml")] + ".json"
-    with open(out, "w") as outp:
-        json.dump(data, outp, ensure_ascii=False)
-END
+python scripts/to_json.py --names exclude --output release/json/src/yaml
+python scripts/to_json.py --names merged --output release/json-plus/src/yaml
 (cd release/json && zip -r ../english-wordnet-$YEAR-json.zip .)
+(cd release/json-plus && zip -r ../english-wordnet-$YEAR-plus-json.zip .)
 ```
 
 No sense index release is made: the fixed sense index offered with the 2025
@@ -194,5 +196,5 @@ edition:
 
 Create a new release on GitHub and provide a summary of the main issues
 handled. Attach the XML (`.xml.gz`), WNDB (`.zip`), RDF (`.ttl.gz`) and
-StarDict (`.zip`) files of both editions, and the YAML and JSON source
-archives, to the release.
+StarDict (`.zip`) files of both editions, the YAML source archive and the
+JSON archives of both editions, to the release.

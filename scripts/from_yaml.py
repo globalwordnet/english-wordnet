@@ -451,8 +451,8 @@ def main():
     parse.add_argument(
         "--year",
         type=str,
-        help="Year of the Wordnet version (default 2024)",
-        default="2024"
+        help="Year of the Wordnet version (default 2026)",
+        default="2026"
     )
     parse.add_argument(
         "--plus",

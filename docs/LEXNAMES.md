@@ -1,6 +1,6 @@
 ## Description
 
-During WordNet development synsets are organized into forty-five lexicographer files based on syntactic category and logical groupings.
+During WordNet development synsets are organized into lexicographer files based on syntactic category and logical groupings.
 The format of the lexicographer files is described in wninput(5WN) .
 
 A file number corresponds to each lexicographer file.
@@ -83,3 +83,27 @@ Note: this differs from Princeton WordNet, which has a single adverb file,
 `adv.all` (number `02`). OEWN splits it into the categories described in
 [ADVERBS.md](ADVERBS.md). They all keep number `02`, so the file number in a
 sense key (`lemma%4:02:...`) is the same whichever adverb file a synset is in.
+
+## Names
+
+OEWN also keeps names (proper nouns, part of speech `e`) in `name.*` files,
+which Princeton WordNet does not have. Each shares the number of the `noun.*`
+file of the same name, so that sense keys do not depend on whether a synset is
+a name.
+
+| Number | File |
+|--------|------|
+| 04 | `name.act` |
+| 05 | `name.animal` |
+| 06 | `name.artifact` |
+| 09 | `name.cognition` |
+| 10 | `name.communication` |
+| 11 | `name.event` |
+| 14 | `name.group` |
+| 15 | `name.location` |
+| 17 | `name.object` |
+| 18 | `name.person` |
+| 20 | `name.plant` |
+| 21 | `name.possession` |
+| 26 | `name.state` |
+| 28 | `name.time` |
