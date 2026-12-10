@@ -52,6 +52,8 @@ leaves them out.
    CORE="--names exclude"
    PLUS="--names merged"
    LMF="--lmf-version 1.5"
+   CITATION="John P. McCrae, Alexandre Rademaker, Francis Bond, Ewa Rudnicka and Christiane Fellbaum (2019). English WordNet 2019 – An Open-Source WordNet for English. In Proceedings of the 10th Global WordNet Conference (GWC 2019), Wrocław. https://aclanthology.org/2019.gwc-1.31/"
+   DESCRIPTION="Open English Wordnet is a free, open-source lexical database of English, derived from Princeton WordNet and developed by the Open English Wordnet community."
    ```
 
 `ewe` builds `wordnet.db` from `src/yaml` automatically if it is missing or
@@ -61,10 +63,16 @@ older than the sources, so no separate build step is needed.
 
 ```
 ./ewe export xml release/english-wordnet-$YEAR.xml $META $CORE $LMF \
-    --url https://github.com/globalwordnet/english-wordnet
+    --url https://github.com/globalwordnet/english-wordnet \
+    --citation "$CITATION" --description "$DESCRIPTION"
 ./ewe export xml release/english-wordnet-$YEAR-plus.xml $META $PLUS $LMF \
-    --url https://github.com/globalwordnet/english-wordnet
+    --url https://github.com/globalwordnet/english-wordnet \
+    --citation "$CITATION" \
+    --description "$DESCRIPTION This Plus edition also includes proper names."
 ```
+
+The `--citation` and `--description` options need a version of EWE that
+includes jmccrae/ewe#119.
 
 OEWN 2026 is released in WN-LMF 1.5. OEWN always tries to release in the
 latest version of WN-LMF, as changes to the schema are mostly driven by the
